@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe PISA: Análisis de Resultados en Matemáticas</title>
+    <style>
+        :root {
+            --isfodosu-blue: #005A9E; /* Azul primario ajustado para mejor contraste */
+            --isfodosu-green: #299926; /* Verde primario */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --background-light: #f8f9fa;
+            --container-bg: #ffffff;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+       .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--isfodosu-blue);
+            color: var(--text-light);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        nav {
+            background-color: #f1f1f1;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--isfodosu-blue);
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--isfodosu-green);
+            color: var(--text-light);
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            background-color: var(--container-bg);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            color: var(--isfodosu-blue);
+            border-bottom: 3px solid var(--isfodosu-green);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: var(--isfodosu-blue);
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--isfodosu-blue);
+            color: var(--text-light);
+        }
+
+        thead th {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        thead th::after {
+            content: ''; /* Eliminado el símbolo \2195 */
+            font-size: 0.8em;
+            opacity: 0.5;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tbody tr:hover {
+            background-color: #e9ecef;
+        }
+
+       .table-responsive {
+            overflow-x: auto;
+        }
+
+       .citation {
+            color: var(--isfodosu-green);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer ol {
+            list-style-position: inside;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        footer li {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #9bf;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--isfodosu-green);
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        #scrollTopBtn:hover {
+            background-color: #1f7a1d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            nav {
+                display: flex;
+                flex-direction: column;
+            }
+            nav a {
+                border-bottom: 1px solid var(--border-color);
+            }
+            section {
+                padding: 1.5rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Navegando la Brecha: Un Análisis del Desempeño en Matemáticas de la República Dominicana en PISA</h1>
+    </header>
+
+    <nav>
+        <a href="#resumen">Resumen Ejecutivo</a>
+        <a href="#seccion0">Historia de PISA</a>
+        <a href="#seccion1">Contexto Global</a>
+        <a href="#seccion2">Contexto Regional</a>
+        <a href="#seccion3">Análisis Interno</a>
+        <a href="#seccion4">Síntesis y Estrategia</a>
+        <a href="#referencias">Referencias</a>
+    </nav>
+
+    <main class="container">
+        <section id="resumen">
+            <h2>Resumen Ejecutivo</h2>
+            <p>Desde su inicio en el año 2000, el Programa para la Evaluación Internacional de Alumnos (PISA) de la OCDE se ha consolidado como una evaluación global clave, midiendo cada tres años las competencias de los estudiantes de 15 años en matemáticas, lectura y ciencias. Con un enfoque rotativo, las matemáticas han sido el dominio principal en 2003, 2012 y más recientemente en 2022, un ciclo que se destacó por una caída sin precedentes en el rendimiento global, atribuida en gran medida a la pandemia de COVID-19. En este contexto histórico y global, este informe presenta un análisis exhaustivo y basado en evidencia del desempeño de la República Dominicana en el área de matemáticas de PISA. Abarcando todos los ciclos en los que el país ha participado —2015, 2018 y 2022—, el análisis contextualiza los resultados de la nación frente a los promedios globales de la OCDE y los de sus pares en América Latina y el Caribe. El hallazgo central revela una paradoja significativa: por un lado, la República Dominicana demostró una mejora modesta pero estadísticamente notable en su puntuación de matemáticas en 2022, un logro que contrasta marcadamente con la caída observada en la mayoría de los países de la OCDE y del mundo. Por otro lado, este progreso parte de una base de rendimiento extremadamente baja, y el país permanece firmemente posicionado en los estratos inferiores de las clasificaciones globales y regionales. La brecha en competencias matemáticas fundamentales entre los estudiantes dominicanos y sus contrapartes en la OCDE y en las naciones líderes de la región sigue siendo profunda, equivalente a varios años de escolaridad. Más allá de las puntuaciones medias, el análisis de los niveles de competencia revela una crisis sistémica: una abrumadora mayoría de los estudiantes de 15 años en el país no alcanza el nivel básico de competencia matemática (Nivel 2) considerado esencial para una participación plena y productiva en la sociedad moderna. Este informe sitúa estos hallazgos cuantitativos en el contexto de las políticas educativas nacionales, en particular el Pacto Nacional por la Reforma Educativa (2014-2030), y los desafíos estructurales compartidos en toda América Latina, caracterizados por una profunda inequidad socioeconómica y una inversión insuficiente por estudiante. En última instancia, el informe concluye que, si bien la mejora de 2022 ofrece una señal de resiliencia y un posible indicio temprano del impacto de las reformas a largo plazo, debe interpretarse con cautela. Sirve como un frágil punto de apoyo desde el cual intensificar los esfuerzos, en lugar de una evidencia de la superación de la crisis de aprendizaje subyacente. Las recomendaciones estratégicas se centran en reorientar las políticas hacia la consecución de competencias fundamentales para todos, intensificar las intervenciones centradas en la equidad y utilizar los datos de PISA como una herramienta de diagnóstico para informar la siguiente fase de la reforma educativa.</p>
+        </section>
+
+        <section id="seccion0">
+            <h2>Sección 0: Recorrido Histórico de la Prueba PISA de Matemáticas (2000-2022)</h2>
+            <p>El Programa para la Evaluación Internacional de Alumnos (PISA), lanzado por la Organización para la Cooperación y el Desarrollo Económicos (OCDE) en 1997, administró su primera evaluación en el año 2000.<a href="#ref7" class="citation">[1, 2]</a> Desde entonces, se ha convertido en una de las herramientas de evaluación comparativa más influyentes del mundo, midiendo cada tres años las competencias de estudiantes de 15 años en tres áreas fundamentales: lectura, matemáticas y ciencias.<a href="#ref31" class="citation">[3, 4]</a> El objetivo de PISA no es evaluar el dominio de un currículo escolar específico, sino determinar en qué medida los jóvenes, al acercarse al final de su educación obligatoria, pueden aplicar sus conocimientos y habilidades para enfrentar desafíos de la vida real.<a href="#ref7" class="citation">[1]</a></p>
+            
+            <h3>0.1 La Evolución del Marco de Evaluación en Matemáticas</h3>
+            <p>Una característica clave de PISA es su sistema de rotación de dominios. En cada ciclo, una de las tres áreas se designa como el "dominio principal", lo que implica una evaluación más profunda y detallada, mientras que las otras dos se tratan como "dominios menores".<a href="#ref33" class="citation">[5]</a> Las matemáticas han sido el dominio principal en tres ocasiones: 2003, 2012 y 2022.<a href="#ref33" class="citation">[5, 6]</a> Esta rotación ha permitido una evolución y refinamiento continuo del marco de evaluación matemática.</p>
+            <ul>
+                <li><strong>PISA 2000:</strong> En el ciclo inaugural, con la lectura como dominio principal, las matemáticas fueron un área menor. La evaluación proporcionó una única medida general de la "alfabetización matemática", un concepto que ya apuntaba a la aplicación funcional de las matemáticas más que al conocimiento abstracto.<a href="#ref35" class="citation">[7]</a></li>
+                <li><strong>PISA 2003 (Primer Foco en Matemáticas):</strong> Este fue el primer ciclo en el que las matemáticas fueron el dominio principal. El concepto de "matematización" (el proceso de modelado matemático) se convirtió en la piedra angular del marco.<a href="#ref36" class="citation">[8, 9]</a></li>
+                <li><strong>PISA 2012 (Segundo Foco en Matemáticas):</strong> El marco fue revisado y refinado, actualizando la definición de alfabetización matemática para hacer explícitos los tres procesos clave del modelado matemático. Este ciclo también introdujo una evaluación opcional de matemáticas por computadora.<a href="#ref36" class="citation">[8]</a></li>
+                <li><strong>PISA 2015:</strong> Con la ciencia como dominio principal, la evaluación de matemáticas en este ciclo se basó en el marco de 2012, asegurando la continuidad de las tendencias de medición.<a href="#ref34" class="citation">[6, 7, 8, 9, 10, 11]</a> En esta edición participaron 72 países y economías.</li>
+                <li><strong>PISA 2018:</strong> La lectura fue el dominio principal en este ciclo, en el que participaron 79 países y economías.<a href="#ref1" class="citation">[12, 13, 14, 15, 16, 17, 18]</a> Para las matemáticas, se continuó utilizando el marco de evaluación de 2012.</li>
+                <li><strong>PISA 2022 (Tercer Foco en Matemáticas):</strong> El marco más reciente fue actualizado para reflejar un mundo en rápida transformación, poniendo un énfasis renovado en el "razonamiento matemático" y el "pensamiento computacional".<a href="#ref38" class="citation">[10, 11]</a></li>
+            </ul>
+
+            <h3>0.2 Tendencias Globales en el Rendimiento Matemático</h3>
+            <p>A lo largo de más de dos décadas, los resultados de PISA en matemáticas han revelado tendencias significativas en el panorama educativo mundial.</p>
+            <ul>
+                <li><strong>Primeros Años (2000-2012):</strong> Los primeros ciclos destacaron el alto rendimiento de los sistemas educativos de Asia Oriental y países como Finlandia.<a href="#ref40" class="citation">[19]</a> Sin embargo, en general, pocos países lograron aumentos significativos y sostenidos en sus puntuaciones.<a href="#ref41" class="citation">[20]</a></li>
+                <li><strong>Período de Estancamiento (Post-2012):</strong> Entre 2012 y 2018, el rendimiento promedio en matemáticas en los países de la OCDE se mantuvo notablemente estable.<a href="#ref6" class="citation">[21]</a></li>
+                <li><strong>La Caída de 2022:</strong> Los resultados de PISA 2022 mostraron una caída sin precedentes en el rendimiento promedio en matemáticas en la mayoría de los países participantes, atribuida en gran parte a la pandemia de COVID-19.<a href="#ref42" class="citation">[22]</a></li>
+            </ul>
+
+            <h3>0.3 Cuadro Comparativo de Resultados Históricos en Matemáticas por País/Economía (2000-2022)</h3>
+            <p>La siguiente tabla resume las puntuaciones medias en matemáticas para los países y economías participantes en todos los ciclos de PISA desde el año 2000. La posición se basa en la clasificación del año 2022. Haga clic en las cabeceras para ordenar la tabla.</p>
+            <div class="table-responsive">
+                <table id="historical-table">
+                    <thead>
+                        <tr>
+                            <th>Posición (2022)</th>
+                            <th>País/Economía</th>
+                            <th>2000</th>
+                            <th>2003</th>
+                            <th>2006</th>
+                            <th>2009</th>
+                            <th>2012</th>
+                            <th>2015</th>
+                            <th>2018</th>
+                            <th>2022</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Singapur</td><td>N/A</td><td>N/A</td><td>N/A</td><td>562</td><td>573</td><td>564</td><td>569</td><td>575</td></tr>
+                        <tr><td>2</td><td>Macao-China</td><td>N/A</td><td>527</td><td>525</td><td>525</td><td>538</td><td>544</td><td>558</td><td>552</td></tr>
+                        <tr><td>3</td><td>China Taipéi</td><td>N/A</td><td>N/A</td><td>549</td><td>543</td><td>560</td><td>542</td><td>531</td><td>547</td></tr>
+                        <tr><td>4</td><td>Hong Kong-China</td><td>560</td><td>550</td><td>547</td><td>555</td><td>561</td><td>548</td><td>551</td><td>540</td></tr>
+                        <tr><td>5</td><td>Japón</td><td>557</td><td>534</td><td>523</td><td>529</td><td>536</td><td>532</td><td>527</td><td>536</td></tr>
+                        <tr><td>6</td><td>Corea del Sur</td><td>547</td><td>542</td><td>547</td><td>546</td><td>554</td><td>524</td><td>526</td><td>527</td></tr>
+                        <tr><td>7</td><td>Estonia</td><td>N/A</td><td>N/A</td><td>515</td><td>512</td><td>521</td><td>520</td><td>523</td><td>510</td></tr>
+                        <tr><td>8</td><td>Suiza</td><td>529</td><td>527</td><td>530</td><td>534</td><td>531</td><td>521</td><td>515</td><td>508</td></tr>
+                        <tr><td>9</td><td>Canadá</td><td>533</td><td>532</td><td>527</td><td>527</td><td>518</td><td>516</td><td>512</td><td>497</td></tr>
+                        <tr><td>10</td><td>Países Bajos</td><td>N/A</td><td>538</td><td>531</td><td>526</td><td>523</td><td>512</td><td>519</td><td>493</td></tr>
+                        <tr><td>11</td><td>Irlanda</td><td>503</td><td>503</td><td>501</td><td>487</td><td>501</td><td>504</td><td>496</td><td>492</td></tr>
+                        <tr><td>12</td><td>Bélgica</td><td>520</td><td>529</td><td>520</td><td>515</td><td>515</td><td>507</td><td>508</td><td>489</td></tr>
+                        <tr><td>13</td><td>Dinamarca</td><td>514</td><td>514</td><td>513</td><td>503</td><td>500</td><td>511</td><td>509</td><td>489</td></tr>
+                        <tr><td>14</td><td>Reino Unido</td><td>529</td><td>N/A</td><td>495</td><td>492</td><td>494</td><td>492</td><td>502</td><td>489</td></tr>
+                        <tr><td>15</td><td>Polonia</td><td>470</td><td>490</td><td>495</td><td>495</td><td>518</td><td>504</td><td>516</td><td>489</td></tr>
+                        <tr><td>16</td><td>Australia</td><td>533</td><td>524</td><td>520</td><td>514</td><td>504</td><td>494</td><td>491</td><td>487</td></tr>
+                        <tr><td>17</td><td>Austria</td><td>515</td><td>506</td><td>505</td><td>496</td><td>506</td><td>497</td><td>499</td><td>487</td></tr>
+                        <tr><td>18</td><td>Rep. Checa</td><td>498</td><td>516</td><td>510</td><td>493</td><td>499</td><td>492</td><td>N/A</td><td>487</td></tr>
+                        <tr><td>19</td><td>Eslovenia</td><td>N/A</td><td>N/A</td><td>504</td><td>501</td><td>501</td><td>510</td><td>509</td><td>485</td></tr>
+                        <tr><td>20</td><td>Finlandia</td><td>536</td><td>544</td><td>548</td><td>541</td><td>519</td><td>511</td><td>507</td><td>484</td></tr>
+                        <tr><td>21</td><td>Letonia</td><td>463</td><td>483</td><td>486</td><td>482</td><td>491</td><td>482</td><td>496</td><td>483</td></tr>
+                        <tr><td>22</td><td>Suecia</td><td>510</td><td>509</td><td>502</td><td>494</td><td>478</td><td>494</td><td>502</td><td>482</td></tr>
+                        <tr><td>23</td><td>Nueva Zelanda</td><td>537</td><td>523</td><td>522</td><td>519</td><td>500</td><td>495</td><td>502</td><td>479</td></tr>
+                        <tr><td>24</td><td>Alemania</td><td>490</td><td>503</td><td>504</td><td>497</td><td>514</td><td>506</td><td>500</td><td>475</td></tr>
+                        <tr><td>25</td><td>Lituania</td><td>N/A</td><td>N/A</td><td>486</td><td>477</td><td>479</td><td>478</td><td>494</td><td>475</td></tr>
+                        <tr><td>26</td><td>Francia</td><td>517</td><td>511</td><td>496</td><td>497</td><td>495</td><td>493</td><td>495</td><td>474</td></tr>
+                        <tr><td>27</td><td>España</td><td>N/A</td><td>485</td><td>480</td><td>483</td><td>484</td><td>486</td><td>481</td><td>473</td></tr>
+                        <tr><td>28</td><td>Hungría</td><td>488</td><td>490</td><td>491</td><td>490</td><td>477</td><td>477</td><td>481</td><td>473</td></tr>
+                        <tr><td>29</td><td>Portugal</td><td>454</td><td>466</td><td>466</td><td>487</td><td>487</td><td>492</td><td>492</td><td>472</td></tr>
+                        <tr><td>30</td><td>Italia</td><td>457</td><td>466</td><td>462</td><td>483</td><td>485</td><td>490</td><td>487</td><td>471</td></tr>
+                        <tr><td>31</td><td>Vietnam</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>511</td><td>495</td><td>N/A</td><td>469</td></tr>
+                        <tr><td>32</td><td>Noruega</td><td>499</td><td>495</td><td>490</td><td>498</td><td>489</td><td>502</td><td>501</td><td>468</td></tr>
+                        <tr><td>33</td><td>Malta</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>479</td><td>493</td><td>466</td></tr>
+                        <tr><td>34</td><td>Estados Unidos</td><td>493</td><td>483</td><td>474</td><td>487</td><td>481</td><td>470</td><td>478</td><td>465</td></tr>
+                        <tr><td>35</td><td>Eslovaquia</td><td>N/A</td><td>498</td><td>492</td><td>497</td><td>482</td><td>475</td><td>486</td><td>464</td></tr>
+                        <tr><td>36</td><td>Croacia</td><td>N/A</td><td>N/A</td><td>467</td><td>N/A</td><td>471</td><td>464</td><td>464</td><td>463</td></tr>
+                        <tr><td>37</td><td>Islandia</td><td>514</td><td>515</td><td>506</td><td>507</td><td>493</td><td>488</td><td>495</td><td>459</td></tr>
+                        <tr><td>38</td><td>Israel</td><td>433</td><td>N/A</td><td>442</td><td>N/A</td><td>466</td><td>470</td><td>463</td><td>458</td></tr>
+                        <tr><td>39</td><td>Turquía</td><td>N/A</td><td>423</td><td>424</td><td>445</td><td>448</td><td>420</td><td>454</td><td>453</td></tr>
+                        <tr><td>40</td><td>Brunéi</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>430</td><td>442</td></tr>
+                        <tr><td>41</td><td>Serbia</td><td>N/A</td><td>N/A</td><td>436</td><td>442</td><td>449</td><td>N/A</td><td>448</td><td>440</td></tr>
+                        <tr><td>42</td><td>Emiratos Árabes Unidos</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>434</td><td>427</td><td>435</td><td>431</td></tr>
+                        <tr><td>43</td><td>Grecia</td><td>447</td><td>445</td><td>459</td><td>466</td><td>453</td><td>454</td><td>451</td><td>430</td></tr>
+                        <tr><td>44</td><td>Rumania</td><td>N/A</td><td>N/A</td><td>418</td><td>N/A</td><td>445</td><td>444</td><td>430</td><td>428</td></tr>
+                        <tr><td>45</td><td>Kazajistán</td><td>N/A</td><td>N/A</td><td>N/A</td><td>405</td><td>432</td><td>N/A</td><td>423</td><td>425</td></tr>
+                        <tr><td>46</td><td>Mongolia</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>425</td></tr>
+                        <tr><td>47</td><td>Chipre</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>440</td><td>437</td><td>451</td><td>418</td></tr>
+                        <tr><td>48</td><td>Bulgaria</td><td>430</td><td>N/A</td><td>413</td><td>428</td><td>439</td><td>441</td><td>420</td><td>417</td></tr>
+                        <tr><td>49</td><td>Moldavia</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>420</td><td>421</td><td>414</td></tr>
+                        <tr><td>50</td><td>Qatar</td><td>N/A</td><td>N/A</td><td>318</td><td>N/A</td><td>376</td><td>402</td><td>400</td><td>414</td></tr>
+                        <tr><td>51</td><td>Chile</td><td>384</td><td>N/A</td><td>411</td><td>421</td><td>423</td><td>423</td><td>417</td><td>412</td></tr>
+                        <tr><td>52</td><td>Uruguay</td><td>N/A</td><td>422</td><td>427</td><td>427</td><td>409</td><td>418</td><td>418</td><td>409</td></tr>
+                        <tr><td>53</td><td>Malasia</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>421</td><td>N/A</td><td>440</td><td>409</td></tr>
+                        <tr><td>54</td><td>Montenegro</td><td>N/A</td><td>N/A</td><td>399</td><td>403</td><td>410</td><td>418</td><td>430</td><td>406</td></tr>
+                        <tr><td>55</td><td>Azerbaiyán</td><td>N/A</td><td>N/A</td><td>476</td><td>N/A</td><td>N/A</td><td>N/A</td><td>397</td><td>397</td></tr>
+                        <tr><td>56</td><td>México</td><td>387</td><td>385</td><td>406</td><td>419</td><td>413</td><td>408</td><td>409</td><td>395</td></tr>
+                        <tr><td>57</td><td>Tailandia</td><td>N/A</td><td>N/A</td><td>421</td><td>N/A</td><td>427</td><td>415</td><td>419</td><td>394</td></tr>
+                        <tr><td>58</td><td>Perú</td><td>N/A</td><td>N/A</td><td>N/A</td><td>365</td><td>368</td><td>387</td><td>400</td><td>391</td></tr>
+                        <tr><td>59</td><td>Georgia</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>404</td><td>N/A</td><td>390</td></tr>
+                        <tr><td>60</td><td>Macedonia del Norte</td><td>381</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>371</td><td>394</td><td>389</td></tr>
+                        <tr><td>61</td><td>Arabia Saudita</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>389</td></tr>
+                        <tr><td>62</td><td>Costa Rica</td><td>N/A</td><td>N/A</td><td>N/A</td><td>409</td><td>407</td><td>400</td><td>402</td><td>385</td></tr>
+                        <tr><td>63</td><td>Colombia</td><td>N/A</td><td>N/A</td><td>370</td><td>381</td><td>376</td><td>390</td><td>391</td><td>383</td></tr>
+                        <tr><td>64</td><td>Brasil</td><td>334</td><td>356</td><td>370</td><td>386</td><td>391</td><td>377</td><td>384</td><td>379</td></tr>
+                        <tr><td>65</td><td>Argentina</td><td>388</td><td>N/A</td><td>381</td><td>388</td><td>388</td><td>N/A*</td><td>379</td><td>378</td></tr>
+                        <tr><td>66</td><td>Jamaica</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>377</td></tr>
+                        <tr><td>67</td><td>Albania</td><td>381</td><td>N/A</td><td>N/A</td><td>377</td><td>394</td><td>413</td><td>N/A</td><td>368</td></tr>
+                        <tr><td>68</td><td>Indonesia</td><td>367</td><td>360</td><td>391</td><td>371</td><td>375</td><td>386</td><td>379</td><td>366</td></tr>
+                        <tr><td>69</td><td>Marruecos</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>368</td><td>365</td></tr>
+                        <tr><td>70</td><td>Uzbekistán</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>364</td></tr>
+                        <tr><td>71</td><td>Jordania</td><td>N/A</td><td>N/A</td><td>384</td><td>N/A</td><td>386</td><td>380</td><td>389</td><td>361</td></tr>
+                        <tr><td>72</td><td>Panamá</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>353</td><td>357</td></tr>
+                        <tr><td>73</td><td>Kosovo</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>362</td><td>366</td><td>355</td></tr>
+                        <tr><td>74</td><td>Filipinas</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>355</td></tr>
+                        <tr><td>77</td><td>Guatemala</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>344</td></tr>
+                        <tr><td>78</td><td>El Salvador</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>343</td></tr>
+                        <tr><td>79</td><td><strong>Rep. Dominicana</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>N/A</strong></td><td><strong>328</strong></td><td><strong>325</strong></td><td><strong>339</strong></td></tr>
+                        <tr><td>80</td><td>Paraguay</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>338</td></tr>
+                        <tr><td>81</td><td>Camboya</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>336</td></tr>
+                        <tr><td>N/A</td><td>China (B-S-J-G/Z)**</td><td>N/A</td><td>N/A</td><td>N/A</td><td>600</td><td>613</td><td>531</td><td>591</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td>Liechtenstein</td><td>N/A</td><td>536</td><td>525</td><td>536</td><td>535</td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td>Luxemburgo</td><td>446</td><td>493</td><td>490</td><td>489</td><td>490</td><td>486</td><td>483</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td>Rusia</td><td>N/A</td><td>N/A</td><td>479</td><td>468</td><td>482</td><td>494</td><td>488</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td>Trinidad y Tobago</td><td>N/A</td><td>N/A</td><td>N/A</td><td>414</td><td>N/A</td><td>417</td><td>N/A</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td>Túnez</td><td>N/A</td><td>359</td><td>386</td><td>N/A</td><td>388</td><td>367</td><td>N/A</td><td>N/A</td></tr>
+                        <tr><td>N/A</td><td><strong>Promedio OCDE</strong></td><td><strong>500</strong></td><td><strong>500</strong></td><td><strong>498</strong></td><td><strong>496</strong></td><td><strong>494</strong></td><td><strong>490</strong></td><td><strong>489</strong></td><td><strong>472</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>*Nota: Los datos de Argentina para PISA 2015 no fueron considerados comparables por la OCDE. **China se refiere a las regiones participantes (B-S-J-G/Z: Pekín, Shanghái, Jiangsu, Guangdong/Zhejiang).</em></p>
+            <p><em>Fuentes: <a href="#ref3" class="citation">[23, 24, 25, 26, 27, 28, 29, 30, 31]</a></em></p>
+        </section>
+
+        <section id="seccion1">
+            <h2>Sección 1: La República Dominicana en el Escenario Global</h2>
+            <h3>1.1 Rendimiento en Puntuación Media: Un Abismo Persistente</h3>
+            <p>La participación de la República Dominicana en las evaluaciones PISA ha estado marcada por una diferencia sustancial y constante entre sus puntuaciones medias en matemáticas y las de los países de la OCDE. En el ciclo PISA 2015, la República Dominicana obtuvo una puntuación media de 328 puntos en matemáticas.<a href="#ref1" class="citation">[12, 32, 23]</a> En ese mismo año, el promedio de la OCDE se situó en 490 puntos, lo que representa una brecha de 162 puntos.<a href="#ref3" class="citation">[23, 33]</a> En 2018, el rendimiento del país experimentó un ligero descenso, registrando una puntuación de 325.1 puntos.<a href="#ref5" class="citation">[24, 21]</a> La evaluación más reciente, PISA 2022, mostró una mejora para la República Dominicana, que alcanzó los 339.1 puntos.<a href="#ref5" class="citation">[24, 1]</a> Sin embargo, esta ganancia se produjo en un contexto de declive global, con el promedio de la OCDE cayendo a 472 puntos.<a href="#ref7" class="citation">[1, 34]</a> A pesar de esta convergencia nominal, la brecha en 2022 seguía siendo de 133 puntos, una diferencia que se estima equivalente a varios años de escolarización formal.<a href="#ref2" class="citation">[32, 35]</a></p>
+            
+            <div class="table-responsive">
+                <table>
+                    <caption><strong>Tabla 1.1: Puntuaciones Medias en Matemáticas de PISA: República Dominicana vs. Promedio OCDE (2015, 2018, 2022)</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>Año</th>
+                            <th>Puntuación Media - República Dominicana</th>
+                            <th>Puntuación Media - Promedio OCDE</th>
+                            <th>Brecha de Rendimiento (Puntos)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2015</td><td>328.0</td><td>490.0</td><td>-162.0</td></tr>
+                        <tr><td>2018</td><td>325.1</td><td>489.0*</td><td>-163.9</td></tr>
+                        <tr><td>2022</td><td>339.1</td><td>472.0</td><td>-132.9</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>*Nota: El rendimiento medio de la OCDE en matemáticas se mantuvo estable entre 2015 y 2018.<a href="#ref6" class="citation">[21]</a> Se utiliza la cifra de 489 como referencia para 2018.</em></p>
+            <p><em>Fuentes: <a href="#ref1" class="citation">[12, 32, 23, 33, 24, 1, 34]</a></em></p>
+
+            <h3>1.2 Más Allá de los Promedios: La Crisis en las Competencias Fundamentales</h3>
+            <p>Los datos de PISA 2022 revelan un panorama desolador para la República Dominicana en este aspecto. Solo el 8% de los estudiantes dominicanos de 15 años alcanzó al menos el Nivel 2 de competencia en matemáticas. Esta cifra contrasta de manera dramática con el promedio de la OCDE, donde el 69% de los estudiantes logra este nivel básico.<a href="#ref10" class="citation">[36]</a> Esto significa que un 92% de los jóvenes dominicanos evaluados no ha adquirido las habilidades matemáticas fundamentales que se esperan al final de la educación obligatoria. En el otro extremo del espectro, el porcentaje de estudiantes de alto rendimiento (Nivel 5 o 6) es prácticamente nulo en la República Dominicana, en comparación con el promedio del 9% en la OCDE.<a href="#ref10" class="citation">[36]</a></p>
+
+            <h3>1.3 La Anomalía de 2022: ¿Señal de Resiliencia o Efecto Suelo Estadístico?</h3>
+            <p>Mientras el mundo educativo se enfrentaba a las secuelas de la pandemia de COVID-19, que provocó una "caída sin precedentes" en el rendimiento global, la República Dominicana fue una de las pocas naciones que registró una mejora. La puntuación media en matemáticas del país aumentó en 14 puntos, de 325.1 en 2018 a 339.1 en 2022.<a href="#ref5" class="citation">[24, 36]</a> Durante el mismo período, el promedio de la OCDE se desplomó casi 15 puntos.<a href="#ref8" class="citation">[34, 37, 38]</a> Este movimiento a contracorriente, compartido solo por un puñado de países como Paraguay y Guatemala, convierte a la trayectoria dominicana en un caso atípico que exige una interpretación cuidadosa.<a href="#ref11" class="citation">[37]</a></p>
+        </section>
+
+        <section id="seccion2">
+            <h2>Sección 2: Contexto Regional: El Desempeño de la República Dominicana en América Latina</h2>
+            <h3>2.1 Una Posición Persistente en la Base de la Escalera Regional</h3>
+            <p>A lo largo de sus tres participaciones en PISA, la República Dominicana se ha ubicado consistentemente en el nivel más bajo de rendimiento entre los países de América Latina. En la evaluación de 2022, la puntuación de 339 en matemáticas situó al país en el puesto 79 a nivel mundial, solo por delante de Paraguay (338) y Camboya (336).<a href="#ref7" class="citation">[1]</a> Dentro de la región, quedó significativamente por detrás de los líderes, Chile (412) y Uruguay (409), y muy por debajo de otros países como México (395), Perú (391), Colombia (383) y Brasil (379).<a href="#ref7" class="citation">[1, 39]</a></p>
+            
+            <div class="table-responsive">
+                <table>
+                    <caption><strong>Tabla 2.1: Puntuaciones Medias en Matemáticas de PISA y Clasificación Global para Países de América Latina (2015, 2018, 2022)</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>País</th>
+                            <th>Puntuación 2015</th>
+                            <th>Puntuación 2018</th>
+                            <th>Puntuación 2022</th>
+                            <th>Clasificación Global 2022</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Chile</td><td>423</td><td>417</td><td>412</td><td>52</td></tr>
+                        <tr><td>Uruguay</td><td>418</td><td>418</td><td>409</td><td>53</td></tr>
+                        <tr><td>México</td><td>408</td><td>409</td><td>395</td><td>57</td></tr>
+                        <tr><td>Perú</td><td>387</td><td>400</td><td>391</td><td>59</td></tr>
+                        <tr><td>Costa Rica</td><td>400</td><td>402</td><td>385</td><td>63</td></tr>
+                        <tr><td>Colombia</td><td>390</td><td>391</td><td>383</td><td>64</td></tr>
+                        <tr><td>Brasil</td><td>377</td><td>384</td><td>379</td><td>65</td></tr>
+                        <tr><td>Argentina</td><td>N/A*</td><td>379</td><td>378</td><td>66</td></tr>
+                        <tr><td>Panamá</td><td>N/A</td><td>353</td><td>357</td><td>74</td></tr>
+                        <tr><td>Guatemala</td><td>N/A</td><td>N/A</td><td>344</td><td>77</td></tr>
+                        <tr><td>El Salvador</td><td>N/A</td><td>N/A</td><td>343</td><td>78</td></tr>
+                        <tr><td><strong>República Dominicana</strong></td><td><strong>328</strong></td><td><strong>325</strong></td><td><strong>339</strong></td><td><strong>79</strong></td></tr>
+                        <tr><td>Paraguay</td><td>N/A</td><td>N/A</td><td>338</td><td>80</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>*Nota: Los datos de Argentina para PISA 2015 no fueron considerados comparables por la OCDE.</em></p>
+            <p><em>Fuentes: <a href="#ref1" class="citation">[12, 32, 23, 24, 1, 39, 13, 14]</a></em></p>
+
+            <h3>2.2 La "Crisis de Aprendizaje" Regional: Deficiencias Estructurales Compartidas</h3>
+            <p>El bajo rendimiento de la República Dominicana no es un fenómeno aislado, sino la manifestación más aguda de una "crisis de aprendizaje" que afecta a toda América Latina.<a href="#ref9" class="citation">[35, 37, 15]</a> A nivel regional, un alarmante 75% de los estudiantes no alcanza las competencias básicas en matemáticas (Nivel 2 de PISA), más del doble que el 31% registrado en los países de la OCDE.<a href="#ref11" class="citation">[37, 16, 17]</a> Esta crisis está intrínsecamente ligada a una profunda inequidad socioeconómica y a una inversión por estudiante drásticamente insuficiente en comparación con los países de la OCDE.<a href="#ref11" class="citation">[37, 18]</a></p>
+        </section>
+
+        <section id="seccion3">
+            <h2>Sección 3: Deconstruyendo la Trayectoria: Política, Inversión y Realidades Estructurales</h2>
+            <h3>3.1 La Respuesta Política: El "Pacto Nacional por la Reforma Educativa"</h3>
+            <p>El marco de política pública más importante que coincide con el período de participación de la República Dominicana en PISA es el <em>Pacto Nacional por la Reforma Educativa (2014-2030)</em>.<a href="#ref13" class="citation">[40, 41, 42]</a> Este acuerdo estableció una hoja de ruta a largo plazo con el objetivo de lograr una educación de calidad, inclusiva y pertinente.<a href="#ref13" class="citation">[40, 41]</a> La más destacada de sus iniciativas fue el compromiso histórico de asignar el 4% del Producto Interno Bruto (PIB) a la educación preuniversitaria.<a href="#ref14" class="citation">[41]</a> Otras iniciativas relevantes incluyen la implementación de la <em>Jornada Escolar Extendida</em> y reformas para mejorar la carrera docente.<a href="#ref16" class="citation">[43, 44]</a></p>
+
+            <h3>3.2 La Realidad Inmutable: Barreras Estructurales al Aprendizaje</h3>
+            <p>A pesar del impulso político del Pacto Educativo, el progreso se ve frenado por barreras estructurales profundas. El factor más determinante es el impacto del estatus socioeconómico (ESE) en el rendimiento estudiantil.<a href="#ref11" class="citation">[37, 45]</a> Además, aunque el compromiso de invertir el 4% del PIB en educación es un logro monumental, la cantidad absoluta de recursos por estudiante sigue siendo insuficiente para cerrar la brecha con los países de mayor rendimiento.<a href="#ref10" class="citation">[36, 37]</a> Finalmente, el Pacto se construye sobre una base de desafíos históricos en la calidad del cuerpo docente y la implementación curricular que no pueden resolverse de la noche a la mañana.<a href="#ref26" class="citation">[46]</a></p>
+        </section>
+
+        <section id="seccion4">
+            <h2>Sección 4: Síntesis y Perspectiva Estratégica: Un Camino a Seguir</h2>
+            <h3>4.1 La Doble Narrativa: Reconociendo el Progreso, Afrontando la Crisis</h3>
+            <p>La trayectoria de la República Dominicana en PISA se puede resumir en dos narrativas simultáneas. La primera es una historia de impulso positivo, con una mejora notable en 2022 en un contexto de declive global. La segunda, sin embargo, es la de una crisis educativa profunda y continua, con el país entre los de más bajo rendimiento del mundo. La clave para una política eficaz es mantener ambas narrativas en tensión, utilizando la mejora de 2022 como un punto de apoyo frágil pero crucial para construir un progreso más sustancial.</p>
+
+            <h3>4.2 Recomendaciones Estratégicas para Acelerar el Progreso</h3>
+            <ol>
+                <li><strong>Cambiar el Enfoque de las Puntuaciones Medias a los Niveles de Competencia:</strong> El objetivo primordial debe ser reducir drásticamente el porcentaje de estudiantes por debajo del Nivel 2 de competencia.</li>
+                <li><strong>Intensificar las Intervenciones Centradas en la Equidad:</strong> Es imperativo que los recursos se dirijan de manera agresiva y desproporcionada hacia los estudiantes, las escuelas y las comunidades más desfavorecidas.</li>
+                <li><strong>Profundizar y Sostener las Reformas del Pacto Educativo:</strong> El enfoque debe pasar de la formulación de políticas a la implementación rigurosa y la evaluación continua.</li>
+                <li><strong>Utilizar PISA como Herramienta de Diagnóstico:</strong> Analizar los datos contextuales de PISA puede revelar debilidades específicas en el sistema y guiar ajustes en el currículo y la formación docente.<a href="#ref27" class="citation">[47]</a></li>
+                <li><strong>Incorporar una Perspectiva Crítica sobre las Evaluaciones Internacionales:</strong> PISA debe complementarse con un sistema robusto de evaluaciones nacionales para proporcionar información más oportuna y procesable.<a href="#ref28" class="citation">[48, 49]</a></li>
+            </ol>
+        </section>
+    </main>
+
+    <footer id="referencias">
+        <h2>Referencias Consultadas</h2>
+        <ol>
+            <li id="ref1">Presidencia de la República Dominicana. (2023). <em>República Dominicana obtiene sus mejores resultados en PISA 2022</em>. <a href="https://presidencia.gob.do/taxonomy/term/301" target="_blank">presidencia.gob.do</a></li>
+            <li id="ref2">World Bank. (2017). <em>Dominican Republic Program for International Student Assessment 2015</em>. <a href="https://documents1.worldbank.org/curated/en/651721487246066723/pdf/112868-REVISED-Dominican-Republic-Program-for-International-Student-Assessment-2015.pdf" target="_blank">documents.worldbank.org</a></li>
+            <li id="ref3">National Center for Education Statistics. (2015). <em>PISA 2015 Results</em>. <a href="https://nces.ed.gov/surveys/pisa/pisa2015/pisa2015highlights_5.asp" target="_blank">nces.ed.gov</a></li>
+            <li id="ref4">National Education Association. (2016). <em>PISA 2015: U.S. Students Still in Middle of the Pack</em>. <a href="https://www.nea.org/nea-today/all-news-articles/pisa-2015-us-students-still-middle-pack" target="_blank">nea.org</a></li>
+            <li id="ref5">The Global Economy. (2022). <em>Dominican Republic: PISA math scores</em>. <a href="https://www.theglobaleconomy.com/Dominican-Republic/pisa_math_scores/" target="_blank">theglobaleconomy.com</a></li>
+            <li id="ref6">OECD. (2019). <em>PISA 2018 Results (Volume I)</em>. <a href="https://www.oecd.org/en/publications/pisa-2018-results-volume-i_5f07c754-en.html" target="_blank">oecd.org</a></li>
+            <li id="ref7">Wikipedia. (2023). <em>Programme for International Student Assessment</em>. <a href="https://en.wikipedia.org/wiki/Programme_for_International_Student_Assessment" target="_blank">en.wikipedia.org</a></li>
+            <li id="ref8">OECD. (2023). <em>PISA 2022 Results</em>. <a href="https://gpseducation.oecd.org/IndicatorExplorer" target="_blank">gpseducation.oecd.org</a></li>
+            <li id="ref9">World Bank. (2023). <em>ETRI Dominican Republic Final Report</em>. <a href="https://thedocs.worldbank.org/en/doc/a8d5d09196b996cc3a802810b04f76c7-0140022023/related/ETRI-DR-Final-Report.pdf" target="_blank">thedocs.worldbank.org</a></li>
+            <li id="ref10">OECD. (2023). <em>PISA 2022 Country Note: Dominican Republic</em>. <a href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/dominican-republic_18177a60-en.html" target="_blank">oecd.org</a></li>
+            <li id="ref11">Inter-American Development Bank. (2023). <em>Learning can't Wait: Lessons for Latin America and the Caribbean from PISA 2022</em>. <a href="https://publications.iadb.org/publications/english/document/Learning-cant-Wait-Lessons-for-Latin-America-and-the-Caribbean-from-PISA-2022.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref12">AEI. (2023). <em>A Decade of PISA Scores Shows Alarming Achievement Gap Growth</em>. <a href="https://www.aei.org/education/a-decade-of-pisa-scores-shows-alarming-achievement-gap-growth-2/" target="_blank">aei.org</a></li>
+            <li id="ref13">SITEAL IIEP-UNESCO. (2014). <em>Pacto Nacional de la Reforma Educativa en la República Dominicana (2014-2030)</em>. <a href="https://siteal.iiep.unesco.org/bdnp/541/pacto-nacional-reforma-educativa-republica-dominicana-2014-2030" target="_blank">siteal.iiep.unesco.org</a></li>
+            <li id="ref14">Revista ECOS UASD. (2019). <em>Pacto Nacional para la Reforma Educativa en la R. Dominicana (2014-2030)</em>. <a href="https://revistas.uasd.edu.do/index.php/ecos/article/view/239/179" target="_blank">revistas.uasd.edu.do</a></li>
+            <li id="ref15">Ministerio de Educación de la República Dominicana. (2014). <em>Pacto Nacional para la reforma educativa</em>. <a href="https://www.ministeriodeeducacion.gob.do/comunicaciones/noticias/pacto-nacional-para-la-reforma-educativaen-la-republica-dominicana-2014-2030" target="_blank">ministeriodeeducacion.gob.do</a></li>
+            <li id="ref16">Inter-American Development Bank. (2020). <em>Do Longer School Days Improve Learning? The Case of the Dominican Republic</em>. <a href="https://publications.iadb.org/publications/english/document/Do-Longer-School-Days-Improve-Learning-The-Case-of-the-Dominican-Republic.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref17">Inter-American Development Bank. (2023). <em>Latin America and the Caribbean in PISA 2022: How did the Region Perform</em>. <a href="https://publications.iadb.org/publications/english/document/Latin-America-and-the-Caribbean-in-PISA-2022-How-did-the-Region-Perform.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref18">Friedrich Naumann Foundation. (2019). <em>Latin American students' performance in PISA test</em>. <a href="https://www.freiheit.org/andean-states/latin-american-students-performance-pisa-test-and-their-international-ranking" target="_blank">freiheit.org</a></li>
+            <li id="ref19">The Global Economy. (2022). <em>PISA math scores, Latin America</em>. <a href="https://www.theglobaleconomy.com/rankings/pisa_math_scores/Latin-Am/" target="_blank">theglobaleconomy.com</a></li>
+            <li id="ref20">UNESCO. (2023). <em>UNESCO calls for action following low results of Latin America in PISA 2022</em>. <a href="https://www.unesco.org/en/articles/unesco-calls-action-education-sector-following-low-results-latin-america-and-caribbean-pisa-2022" target="_blank">unesco.org</a></li>
+            <li id="ref21">Inter-American Development Bank. (2023). <em>How Many Students are Low Performers?</em>. <a href="https://publications.iadb.org/publications/english/document/Latin-America-and-the-Caribbean-in-PISA-2022-How-Many-Students-are-Low-Performers.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref22">World Bank Blogs. (2023). <em>The learning crisis in Latin America and the Caribbean in 6 charts</em>. <a href="https://blogs.worldbank.org/en/latinamerica/learning-crisis-latin-america-caribbean-pisa-results" target="_blank">blogs.worldbank.org</a></li>
+            <li id="ref23">Inter-American Development Bank. (2023). <em>The State of Education in Latin America and the Caribbean 2023</em>. <a href="https://publications.iadb.org/publications/english/document/The-State-of-Education-in-Latin-America-and-the-Caribbean-2023.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref24">World Bank. (2018). <em>Dominican Republic to Scale Up Efforts in Improving Learning</em>. <a href="https://www.worldbank.org/en/news/press-release/2018/12/14/dominican-republic-to-scale-up-efforts-in-improving-learning" target="_blank">worldbank.org</a></li>
+            <li id="ref25">EPAA/AAPE. (2018). <em>Explaining the gap in PISA results between Colombia, Chile, and Finland</em>. <a href="https://epaa.asu.edu/index.php/epaa/article/view/3423" target="_blank">epaa.asu.edu</a></li>
+            <li id="ref26">Inter-American Development Bank. (2011). <em>The State of Numeracy Education in Latin America and the Caribbean</em>. <a href="https://publications.iadb.org/publications/english/document/The-State-of-Numeracy-Education-in-Latin-America-and-the-Caribbean.pdf" target="_blank">publications.iadb.org</a></li>
+            <li id="ref27">McKinsey & Company. (2017). <em>What drives student performance in Latin America?</em>. <a href="https://www.mckinsey.com/industries/education/our-insights/what-drives-student-performance-in-latin-america" target="_blank">mckinsey.com</a></li>
+            <li id="ref28">Education Next. (2023). <em>PISA's Mission Failure</em>. <a href="https://www.educationnext.org/pisa-mission-failure-with-so-much-evidence-student-testing-why-do-education-systems-struggle/" target="_blank">educationnext.org</a></li>
+            <li id="ref29">World Bank Blogs. (2023). <em>All aboard! Education reforms require partnerships</em>. <a href="https://blogs.worldbank.org/en/latinamerica/republica-dominicana-todos-bordo-las-reformas-educativas-requieren-socios" target="_blank">blogs.worldbank.org</a></li>
+            <li id="ref30">NCES. (2022). <em>Program for International Student Assessment (PISA)</em>. <a href="https://nces.ed.gov/statprog/handbook/pisa.asp" target="_blank">nces.ed.gov</a></li>
+            <li id="ref31">OECD. (n.d.). <em>PISA: Programme for International Student Assessment</em>. <a href="https://www.oecd.org/en/about/programmes/pisa.html" target="_blank">oecd.org</a></li>
+            <li id="ref32">NCES. (2022). <em>Highlights of PISA 2022 U.S. Results</em>. <a href="https://nces.ed.gov/surveys/pisa/pisa2022/" target="_blank">nces.ed.gov</a></li>
+            <li id="ref33">Educational Research Centre. (n.d.). <em>What is PISA?</em>. <a href="https://www.erc.ie/studies/pisa/what-is-pisa/" target="_blank">erc.ie</a></li>
+            <li id="ref34">GL Education. (n.d.). <em>What is the PISA Mathematics Framework?</em>. <a href="https://support.gl-education.com/knowledge-base/guides/assessment-in-focus/maths-competencies-and-progress-in-learning-around-the-world-pisa-and-progress-test-in-maths/what-is-the-pisa-mathematics-framework" target="_blank">support.gl-education.com</a></li>
+            <li id="ref35">NCES. (2001). <em>Outcomes of Learning: Results From the 2000 PISA</em>. <a href="https://nces.ed.gov/pubs2002/2002116.pdf" target="_blank">nces.ed.gov</a></li>
+            <li id="ref36">ICME-12. (2012). <em>The PISA 2012 Mathematics Framework</em>. <a href="https://www.mathunion.org/fileadmin/ICMI/Conferences/ICME/ICME12/www.icme12.org/upload/submission/2001_F.pdf" target="_blank">mathunion.org</a></li>
+            <li id="ref37">ResearchGate. (2015). <em>The Evolution and Key Concepts of the PISA Mathematics Frameworks</em>. <a href="https://www.researchgate.net/publication/285576463_The_Evolution_and_Key_Concepts_of_the_PISA_Mathematics_Frameworks" target="_blank">researchgate.net</a></li>
+            <li id="ref38">University of Maine. (2020). <em>PISA 2022 Mathematics Framework</em>. <a href="https://umaine.edu/president/wp-content/uploads/sites/8/2020/08/pisa-2022-mathematics-framework-jfm.pdf" target="_blank">umaine.edu</a></li>
+            <li id="ref39">OECD. (2022). <em>PISA 2022 Mathematics Framework</em>. <a href="https://pisa2022-maths.oecd.org/ca/index.html" target="_blank">pisa2022-maths.oecd.org</a></li>
+            <li id="ref40">World Bank Blogs. (2013). <em>PISA results: Which countries improved the most?</em>. <a href="https://blogs.worldbank.org/en/education/pisa-results-which-countries-improved-most" target="_blank">blogs.worldbank.org</a></li>
+            <li id="ref41">MDPI. (2019). <em>Trends in International PISA Scores over Time</em>. <a href="https://www.mdpi.com/2076-0760/8/8/231" target="_blank">mdpi.com</a></li>
+            <li id="ref42">TUM. (2023). <em>PISA study: Weaker performance in mathematics, reading and science</em>. <a href="https://www.tum.de/en/news-and-events/all-news/press-releases/details/pisa-study-weaker-performance-in-mathematics-reading-and-science" target="_blank">tum.de</a></li>
+            <li id="ref43">CESifo. (2002). <em>PISA 2000</em>. <a href="https://www.ifo.de/DocDL/Forum302-dice.pdf" target="_blank">ifo.de</a></li>
+            <li id="ref44">NCES. (2003). <em>PISA 2003 Highlights</em>. <a href="https://nces.ed.gov/surveys/pisa/pisa2003highlightsfigures.asp" target="_blank">nces.ed.gov</a></li>
+            <li id="ref45">NCES. (2006). <em>PISA 2006 Mathematics Scores</em>. <a href="https://nces.ed.gov/surveys/international/tables/B_1_18.asp" target="_blank">nces.ed.gov</a></li>
+            <li id="ref46">HCPS. (2010). <em>PISA 2009 Mathematics Scores</em>. <a href="https://www.hcpss.org/f/academics/oecd-math-2009.pdf" target="_blank">hcpss.org</a></li>
+            <li id="ref47">The Guardian. (2013). <em>Pisa results 2012</em>. <a href="https://www.theguardian.com/news/datablog/2013/dec/03/pisa-results-country-best-reading-maths-science" target="_blank">theguardian.com</a></li>
+            <li id="ref48">Massachusetts DOE. (2015). <em>2015 PISA Results</em>. <a href="https://www.doe.mass.edu/mcas/natl-intl/pisa/2015results.docx" target="_blank">doe.mass.edu</a></li>
+            <li id="ref49">Hechinger Report. (2023). <em>Math rankings PISA 2022</em>. <a href="https://hechingerreport.org/wp-content/uploads/2023/12/Math-rankings-PISA-2022.pdf" target="_blank">hechingerreport.org</a></li>
+        </ol>
+    </footer>
+
+    <button onclick="topFunction()" id="scrollTopBtn" title="Go to top">↑</button>
+
+    <script>
+        // Scroll to Top Button
+        let mybutton = document.getElementById("scrollTopBtn");
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // Table Sorting Functionality
+        function sortTableByColumn(table, column, asc = true) {
+            const dirModifier = asc? 1 : -1;
+            const tBody = table.tBodies;
+            const rows = Array.from(tBody.querySelectorAll("tr"));
+
+            const sortedRows = rows.sort((a, b) => {
+                let aColText = a.querySelector(`td:nth-child(${ column + 1 })`).textContent.trim();
+                let bColText = b.querySelector(`td:nth-child(${ column + 1 })`).textContent.trim();
+                
+                // Handle N/A and numeric values
+                const isANa = aColText === 'N/A';
+                const isBNa = bColText === 'N/A';
+                if (isANa && isBNa) return 0;
+                if (isANa) return 1 * dirModifier;
+                if (isBNa) return -1 * dirModifier;
+
+                const aVal = parseFloat(aColText.replace(/[^0-9.-]+/g,""));
+                const bVal = parseFloat(bColText.replace(/[^0-9.-]+/g,""));
+
+                if (!isNaN(aVal) &&!isNaN(bVal)) {
+                    return aVal > bVal? (1 * dirModifier) : (-1 * dirModifier);
+                }
+
+                return aColText.localeCompare(bColText, undefined, {numeric: true}) * dirModifier;
+            });
+
+            while (tBody.firstChild) {
+                tBody.removeChild(tBody.firstChild);
+            }
+
+            tBody.append(...sortedRows);
+
+            table.querySelectorAll("th").forEach(th => th.classList.remove("th-sort-asc", "th-sort-desc"));
+            table.querySelector(`th:nth-child(${ column + 1 })`).classList.toggle("th-sort-asc", asc);
+            table.querySelector(`th:nth-child(${ column + 1 })`).classList.toggle("th-sort-desc",!asc);
+        }
+
+        document.querySelectorAll("#historical-table th").forEach(headerCell => {
+            headerCell.addEventListener("click", () => {
+                const tableElement = headerCell.parentElement.parentElement.parentElement;
+                const headerIndex = Array.prototype.indexOf.call(headerCell.parentElement.children, headerCell);
+                const currentIsAscending = headerCell.classList.contains("th-sort-asc");
+
+                sortTableByColumn(tableElement, headerIndex,!currentIsAscending);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
